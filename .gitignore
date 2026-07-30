@@ -17,6 +17,8 @@ Supersonic.app
 Supersonic.AppDir/
 appimagetool-x86_64.AppImage
 tmp/
+*.apk
+*.apk.idsig
 
 
 # Test binary, built with `go test -c`

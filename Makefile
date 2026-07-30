@@ -30,6 +30,34 @@ package_windows:
 package_linux:
 	fyne package -os linux -tags migrated_fynedo
 
+package_android:
+	fyne package -os android -appID com.supersonic.app -name Supersonic
+
+bundledeps_android:
+ifndef ANDROID_BUILD_TOOLS
+	$(error ANDROID_BUILD_TOOLS is not set. Example: export ANDROID_BUILD_TOOLS=$$ANDROID_SDK_ROOT/build-tools/36.0.0)
+endif
+	# in-place bundle libs for all ABIs into apk
+	(cd res/libs/android && zip -u $(CURDIR)/Supersonic.apk lib/*/*.so)
+
+	# remove stale signature files
+	zip -d Supersonic.apk "META-INF/*"
+	$(ANDROID_BUILD_TOOLS)/zipalign -f -p 4 Supersonic.apk Supersonic-align.apk
+	mv ./Supersonic-align.apk Supersonic.apk
+
+	# WARN: A proper keystore should be generated and reused across releases
+	# ensure a debug keystore exists for signing
+	test -f ~/.android/debug.keystore || keytool -genkey -v \
+		-keystore ~/.android/debug.keystore -alias androiddebugkey \
+		-storepass android -keypass android -keyalg RSA -keysize 2048 \
+		-validity 10950 -dname "CN=Supersonic Debug"
+
+	# re-sign release for bundled libs
+	$(ANDROID_BUILD_TOOLS)/apksigner sign \
+		--ks ~/.android/debug.keystore \
+		--ks-pass pass:android \
+		--ks-key-alias androiddebugkey Supersonic.apk
+
 .PHONY: lint
 lint:
 	golangci-lint run

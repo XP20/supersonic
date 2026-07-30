@@ -1,7 +1,19 @@
 package mpv
 
-// #include <mpv/client.h>
-// int mpv_get_peaks(mpv_handle* handle, double* lPeak, double* rPeak, double* lRMS, double* rRMS);
+/*
+#include <mpv/client.h>
+int mpv_get_peaks(mpv_handle* handle, double* lPeak, double* rPeak, double* lRMS, double* rRMS);
+
+#cgo pkg-config: mpv
+
+#cgo darwin CFLAGS: -I/opt/homebrew/include -I/opt/local/include
+#cgo darwin LDFLAGS: -L/opt/homebrew/lib -L/opt/local/lib
+
+#cgo android,arm64 LDFLAGS: -L${SRCDIR}/../../../res/libs/android/lib/arm64-v8a
+#cgo android,arm   LDFLAGS: -L${SRCDIR}/../../../res/libs/android/lib/armeabi-v7a
+#cgo android,386   LDFLAGS: -L${SRCDIR}/../../../res/libs/android/lib/x86
+#cgo android,amd64 LDFLAGS: -L${SRCDIR}/../../../res/libs/android/lib/x86_64
+*/
 import "C"
 
 import (
